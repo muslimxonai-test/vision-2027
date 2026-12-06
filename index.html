@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>2027 VISION OS — Kelajak Rejalashtiruvchisi</title>
+    <style>
+        :root {
+            --bg-gradient: radial-gradient(circle at top left, #0f172a, #020617 70%);
+            --card-bg: rgba(30, 41, 59, 0.55);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.4);
+            --secondary: #818cf8;
+            --success: #10b981;
+            --danger: #f43f5e;
+            --warning: #f59e0b;
+        }
+
+        [data-theme="purple"] {
+            --bg-gradient: radial-gradient(circle at top right, #2e1065, #090314 75%);
+            --card-bg: rgba(46, 16, 101, 0.45);
+            --accent: #e879f9;
+            --accent-glow: rgba(232, 121, 249, 0.4);
+            --secondary: #a855f7;
+        }
+
+        [data-theme="light"] {
+            --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: rgba(15, 23, 42, 0.1);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent: #0284c7;
+            --accent-glow: rgba(2, 132, 199, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 24px 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .brand h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .countdown-box {
+            display: flex;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .time-unit {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--card-border);
+            padding: 10px 14px;
+            border-radius: 12px;
+            min-width: 68px;
+        }
+
+        [data-theme="light"] .time-unit { background: rgba(255,255,255,0.7); }
+
+        .time-unit span {
+            display: block;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .time-unit small {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .top-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button, select, input, textarea {
+            background: rgba(15, 23, 42, 0.6);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        [data-theme="light"] button,
+        [data-theme="light"] select,
+        [data-theme="light"] input,
+        [data-theme="light"] textarea {
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        button {
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        button:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            color: #020617;
+            border: none;
+        }
+        [data-theme="light"] .btn-primary { color: #ffffff; }
+
+        .btn-danger { border-color: rgba(244, 63, 94, 0.4); color: var(--danger); }
+        .btn-success { border-color: rgba(16, 185, 129, 0.4); color: var(--success); }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 18px 22px;
+        }
+
+        .stat-card h3 {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .stat-card .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--success));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .workspace { grid-template-columns: 1fr; }
+        }
+
+        .creator-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 22px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .creator-panel h2 {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            color: var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 14px 18px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .filter-group, .view-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            color: #020617;
+            border-color: var(--accent);
+        }
+
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        .goal-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .goal-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .goal-card.completed {
+            opacity: 0.78;
+            border-color: var(--success);
+        }
+
+        .badges {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.75rem;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .priority-high { color: var(--danger); font-weight: bold; }
+        .priority-med { color: var(--warning); }
+        .priority-low { color: var(--success); }
+
+        .goal-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .completed .goal-title { text-decoration: line-through; }
+
+        .goal-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .subtasks {
+            margin-bottom: 14px;
+            border-top: 1px solid var(--card-border);
+            padding-top: 10px;
+        }
+
+        .subtask-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            cursor: pointer;
+        }
+
+        .subtask-item.done span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .subtask-add {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .subtask-add input {
+            padding: 6px 10px;
+            font-size: 0.8rem;
+            flex: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--card-border);
+            padding-top: 12px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .card-actions button {
+            padding: 6px 10px;
+            font-size: 0.8rem;
+        }
+
+        .kanban-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        @media (max-width: 850px) { .kanban-board { grid-template-columns: 1fr; } }
+
+        .kanban-col {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 14px;
+            min-height: 400px;
+        }
+
+        .kanban-col h3 {
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--card-border);
+            font-size: 1rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #0f172a;
+            border: 1px solid var(--accent);
+            border-radius: 20px;
+            padding: 26px;
+            max-width: 540px;
+            width: 100%;
+            color: #f8fafc;
+        }
+
+        .modal-content h2 { margin-bottom: 10px; color: var(--accent); }
+        .modal-content p { font-size: 0.9rem; color: #94a3b8; margin-bottom: 14px; }
+        .share-box {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .share-box input { flex: 1; background: #1e293b; color: #fff; }
+
+        @media print {
+            body { background: #fff !important; color: #000 !important; }
+            .creator-panel, .toolbar, .top-controls, .card-actions, .subtask-add { display: none !important; }
+            .workspace { grid-template-columns: 1fr !important; }
+            .goal-card { border: 1px solid #ccc !important; break-inside: avoid; background: #fff !important; color: #000 !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="brand">
+            <h1>🚀 2027 VISION OS</h1>
+            <p id="subtitle">2027-yilgi katta maqsadlar, loyihalar va rejalar boshqaruvi</p>
+        </div>
+
+        <div class="countdown-box" title="2027-yilgacha qolgan vaqt">
+            <div class="time-unit"><span id="cd-days">00</span><small id="lbl-days">Kun</small></div>
+            <div class="time-unit"><span id="cd-hours">00</span><small id="lbl-hours">Soat</small></div>
+            <div class="time-unit"><span id="cd-mins">00</span><small id="lbl-mins">Daqiqa</small></div>
+            <div class="time-unit"><span id="cd-secs">00</span><small id="lbl-secs">Soniya</small></div>
+        </div>
+
+        <div class="top-controls">
+            <select id="langSelect" onchange="changeLang(this.value)">
+                <option value="uz">🇺🇿 O'zbek</option>
+                <option value="ru">🇷🇺 Русский</option>
+                <option value="en">🇬🇧 English</option>
+            </select>
+            <select id="themeSelect" onchange="changeTheme(this.value)">
+                <option value="dark">🌌 Kiber-Tungi</option>
+                <option value="purple">🔮 Kosmik Binafsha</option>
+                <option value="light">☀️ Yorug' Kun</option>
+            </select>
+            <button class="btn-primary" onclick="openShareModal()">📤 Ulashish / Yuborish</button>
+            <button onclick="window.print()">🖨️ PDF / Chop etish</button>
+        </div>
+    </header>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Jami 2027 Rejalar</h3>
+            <div class="value" id="stat-total">0</div>
+        </div>
+        <div class="stat-card">
+            <h3>Jarayonda</h3>
+            <div class="value" style="color: var(--warning);" id="stat-progress">0</div>
+        </div>
+        <div class="stat-card">
+            <h3>Bajarilgan</h3>
+            <div class="value" style="color: var(--success);" id="stat-done">0</div>
+        </div>
+        <div class="stat-card">
+            <h3>Yillik Samaradorlik</h3>
+            <div class="value" style="color: var(--accent);" id="stat-percent">0%</div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="stat-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="workspace">
+        <aside class="creator-panel">
+            <h2>✨ Yangi 2027 Reja Qo‘shish</h2>
+            <div class="form-group">
+                <label>Reja nomi *</label>
+                <input type="text" id="goalTitle" placeholder="Masalan: Robot yasash yoki til o‘rganish">
+            </div>
+            <div class="form-group">
+                <label>Batafsil tavsif / Qadamlar</label>
+                <textarea id="goalDesc" rows="3" placeholder="Ushbu maqsadga erishish uchun nimalar qilish kerak?"></textarea>
+            </div>
+            <div class="row-2">
+                <div class="form-group">
+                    <label>Yo‘nalish</label>
+                    <select id="goalCategory">
+                        <option value="IT & Texnologiya">💻 IT & Texnologiya</option>
+                        <option value="Ta'lim & Tillar">📚 Ta'lim & Tillar</option>
+                        <option value="Loyiha & Biznes">🚀 Loyiha & Ixtiro</option>
+                        <option value="Sport & Sog'liq">💪 Sport & Sog'liq</option>
+                        <option value="Shaxsiy & Sayohat">🌍 Shaxsiy & Sayohat</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Muhimlik darajasi</label>
+                    <select id="goalPriority">
+                        <option value="high">🔥 Juda muhim</option>
+                        <option value="med" selected>⚡ O‘rtacha</option>
+                        <option value="low">🌱 Oddiy</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row-2">
+                <div class="form-group">
+                    <label>2027-yil oyi</label>
+                    <select id="goalMonth">
+                        <option value="Yanvar 2027">Yanvar 2027</option>
+                        <option value="Fevral 2027">Fevral 2027</option>
+                        <option value="Mart 2027">Mart 2027</option>
+                        <option value="Aprel 2027">Aprel 2027</option>
+                        <option value="May 2027">May 2027</option>
+                        <option value="Iyun 2027">Iyun 2027</option>
+                        <option value="Iyul 2027">Iyul 2027</option>
+                        <option value="Avgust 2027">Avgust 2027</option>
+                        <option value="Sentabr 2027">Sentabr 2027</option>
+                        <option value="Oktabr 2027">Oktabr 2027</option>
+                        <option value="Noyabr 2027">Noyabr 2027</option>
+                        <option value="Dekabr 2027">Dekabr 2027</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Holati</label>
+                    <select id="goalStatus">
+                        <option value="todo">📌 Rejada</option>
+                        <option value="doing">⏳ Jarayonda</option>
+                        <option value="done">✅ Bajarildi</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-primary" style="width: 100%; justify-content: center; padding: 12px;" onclick="addGoal()">
+                ➕ Rejani Saqlash
+            </button>
+
+            <div style="margin-top: 18px; border-top: 1px solid var(--card-border); padding-top: 14px; display: flex; gap: 8px;">
+                <button style="flex:1; font-size:0.8rem;" onclick="exportJSON()">💾 Fayl yuklash</button>
+                <button style="flex:1; font-size:0.8rem;" onclick="document.getElementById('importFile').click()">📂 Fayl ochish</button>
+                <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+            </div>
+        </aside>
+
+        <main>
+            <div class="toolbar">
+                <div class="filter-group">
+                    <input type="text" id="searchInput" placeholder="🔍 Rejalarni qidirish..." oninput="renderGoals()">
+                    <select id="filterCategory" onchange="renderGoals()">
+                        <option value="ALL">Barcha yo‘nalishlar</option>
+                        <option value="IT & Texnologiya">💻 IT & Texnologiya</option>
+                        <option value="Ta'lim & Tillar">📚 Ta'lim & Tillar</option>
+                        <option value="Loyiha & Biznes">🚀 Loyiha & Ixtiro</option>
+                        <option value="Sport & Sog'liq">💪 Sport & Sog'liq</option>
+                        <option value="Shaxsiy & Sayohat">🌍 Shaxsiy & Sayohat</option>
+                    </select>
+                </div>
+
+                <div class="view-group">
+                    <button class="tab-btn active" id="view-grid" onclick="setView('grid')">🗂️ Kartalar</button>
+                    <button class="tab-btn" id="view-kanban" onclick="setView('kanban')">📋 Kanban Doska</button>
+                </div>
+            </div>
+
+            <div id="goalsContainer"></div>
+        </main>
+    </div>
+</div>
+
+<div class="modal" id="shareModal">
+    <div class="modal-content">
+        <h2>📤 2027 Rejalaringizni Boshqalarga Yuboring</h2>
+        <p>Quyidagi havolani nusxalab do‘stingizga yuboring. Havola ochilganda rejalaringiz yuklanadi.</p>
+        <div class="share-box">
+            <input type="text" id="shareLinkInput" readonly>
+            <button class="btn-primary" onclick="copyShareLink()">Nusxalash</button>
+        </div>
+        <button onclick="closeShareModal()" style="width: 100%; justify-content: center;">Yopish</button>
+    </div>
+</div>
+
+<script>
+    const defaultGoals = [
+        {
+            id: 1,
+            title: "Robototexnika va dasturlash loyihasini yakunlash",
+            desc: "Sensorlar va kod yordamida ishlaydigan mustaqil loyiha tayyorlash.",
+            category: "IT & Texnologiya",
+            priority: "high",
+            month: "Mart 2027",
+            status: "doing",
+            subtasks: [
+                { text: "Detallar ro'yxatini tuzish", done: true },
+                { text: "Kod algoritmini yozish", done: false }
+            ]
+        },
+        {
+            id: 2,
+            title: "Xorijiy til darajasini mustahkamlash",
+            desc: "Har kuni muntazam mashq va matnlar bilan ishlash.",
+            category: "Ta'lim & Tillar",
+            priority: "med",
+            month: "Iyun 2027",
+            status: "todo",
+            subtasks: [
+                { text: "Lug'at boyligini oshirish", done: false }
+            ]
+        }
+    ];
+
+    let goals = [];
+    let currentView = 'grid';
+
+    function initData() {
+        const hash = window.location.hash;
+        if (hash && hash.startsWith("#plan=")) {
+            try {
+                const encoded = hash.replace("#plan=", "");
+                const decoded = decodeURIComponent(escape(atob(encoded)));
+                goals = JSON.parse(decoded);
+                saveGoals();
+                history.replaceState(null, null, ' ');
+                return;
+            } catch (e) {
+                console.error("Havolani o'qishda xatolik:", e);
+            }
+        }
+
+        const saved = localStorage.getItem("vision_2027_goals");
+        if (saved) {
+            goals = JSON.parse(saved);
+        } else {
+            goals = defaultGoals;
+            saveGoals();
+        }
+    }
+
+    function saveGoals() {
+        localStorage.setItem("vision_2027_goals", JSON.stringify(goals));
+        updateStats();
+    }
+
+    function updateCountdown() {
+        const target = new Date("January 1, 2027 00:00:00").getTime();
+        const now = new Date().getTime();
+        const diff = target - now;
+
+        if (diff <= 0) {
+            document.getElementById("cd-days").innerText = "2027";
+            document.getElementById("cd-hours").innerText = "YIL";
+            document.getElementById("cd-mins").innerText = "BOSHLANDI";
+            document.getElementById("cd-secs").innerText = "🔥";
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("cd-days").innerText = String(days).padStart(2, '0');
+        document.getElementById("cd-hours").innerText = String(hours).padStart(2, '0');
+        document.getElementById("cd-mins").innerText = String(mins).padStart(2, '0');
+        document.getElementById("cd-secs").innerText = String(secs).padStart(2, '0');
+    }
+
+    function changeTheme(theme) {
+        if (theme === "dark") {
+            document.body.removeAttribute("data-theme");
+        } else {
+            document.body.setAttribute("data-theme", theme);
+        }
+        localStorage.setItem("vision_2027_theme", theme);
+    }
+
+    function changeLang(lang) {
+        const subtitle = document.getElementById("subtitle");
+        if (lang === "ru") {
+            subtitle.innerText = "Управление целями, проектами и планами на 2027 год";
+        } else if (lang === "en") {
+            subtitle.innerText = "2027 goals, projects, and planning workspace";
+        } else {
+            subtitle.innerText = "2027-yilgi katta maqsadlar, loyihalar va rejalar boshqaruvi";
+        }
+    }
+
+    function addGoal() {
+        const title = document.getElementById("goalTitle").value.trim();
+        if (!title) return;
+
+        const newGoal = {
+            id: Date.now(),
+            title: title,
+            desc: document.getElementById("goalDesc").value.trim(),
+            category: document.getElementById("goalCategory").value,
+            priority: document.getElementById("goalPriority").value,
+            month: document.getElementById("goalMonth").value,
+            status: document.getElementById("goalStatus").value,
+            subtasks: []
+        };
+
+        goals.unshift(newGoal);
+        saveGoals();
+        renderGoals();
+
+        document.getElementById("goalTitle").value = "";
+        document.getElementById("goalDesc").value = "";
+    }
+
+    function deleteGoal(id) {
+        goals = goals.filter(g => g.id !== id);
+        saveGoals();
+        renderGoals();
+    }
+
+    function cycleStatus(id) {
+        const goal = goals.find(g => g.id === id);
+        if (!goal) return;
+        const order = ['todo', 'doing', 'done'];
+        const nextIdx = (order.indexOf(goal.status) + 1) % order.length;
+        goal.status = order[nextIdx];
+        saveGoals();
+        renderGoals();
+    }
+
+    function addSubtask(goalId) {
+        const input = document.getElementById(`sub-input-${goalId}`);
+        const text = input.value.trim();
+        if (!text) return;
+
+        const goal = goals.find(g => g.id === goalId);
+        goal.subtasks.push({ text, done: false });
+        saveGoals();
+        renderGoals();
+    }
+
+    function toggleSubtask(goalId, subIdx) {
+        const goal = goals.find(g => g.id === goalId);
+        goal.subtasks[subIdx].done = !goal.subtasks[subIdx].done;
+        saveGoals();
+        renderGoals();
+    }
+
+    function setView(view) {
+        currentView = view;
+        document.getElementById("view-grid").classList.toggle("active", view === "grid");
+        document.getElementById("view-kanban").classList.toggle("active", view === "kanban");
+        renderGoals();
+    }
+
+    function createGoalCardHTML(goal) {
+        const prioMap = {
+            high: '<span class="priority-high">🔥 Juda muhim</span>',
+            med: '<span class="priority-med">⚡ O‘rtacha</span>',
+            low: '<span class="priority-low">🌱 Oddiy</span>'
+        };
+
+        const statusLabel = {
+            todo: '📌 Rejada',
+            doing: '⏳ Jarayonda',
+            done: '✅ Bajarildi'
+        };
+
+        const subtasksHTML = goal.subtasks.map((st, idx) => `
+            <div class="subtask-item ${st.done ? 'done' : ''}" onclick="toggleSubtask(${goal.id}, ${idx})">
+                <input type="checkbox" ${st.done ? 'checked' : ''} onclick="event.stopPropagation(); toggleSubtask(${goal.id}, ${idx})">
+                <span>${st.text}</span>
+            </div>
+        `).join('');
+
+        return `
+            <div class="goal-card ${goal.status === 'done' ? 'completed' : ''}">
+                <div>
+                    <div class="badges">
+                        <span class="badge">${goal.category}</span>
+                        ${prioMap[goal.priority]}
+                    </div>
+                    <div class="goal-title">${goal.title}</div>
+                    <div class="goal-desc">${goal.desc || "Qo‘shimcha izoh kiritilmagan."}</div>
+
+                    <div class="subtasks">
+                        ${subtasksHTML}
+                        <div class="subtask-add">
+                            <input type="text" id="sub-input-${goal.id}" placeholder="+ Kichik bosqich qo‘shish..." onkeypress="if(event.key==='Enter') addSubtask(${goal.id})">
+                            <button onclick="addSubtask(${goal.id})">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <span>📅 ${goal.month}</span>
+                    <div class="card-actions">
+                        <button class="btn-success" onclick="cycleStatus(${goal.id})">${statusLabel[goal.status]}</button>
+                        <button class="btn-danger" onclick="deleteGoal(${goal.id})">🗑️</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderGoals() {
+        const container = document.getElementById("goalsContainer");
+        const query = document.getElementById("searchInput").value.toLowerCase();
+        const catFilter = document.getElementById("filterCategory").value;
+
+        const filtered = goals.filter(g => {
+            const matchesSearch = g.title.toLowerCase().includes(query) || (g.desc && g.desc.toLowerCase().includes(query));
+            const matchesCat = catFilter === "ALL" || g.category === catFilter;
+            return matchesSearch && matchesCat;
+        });
+
+        if (currentView === 'grid') {
+            if (filtered.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:40px; color:var(--text-muted);">Hozircha rejalar yo‘q. Chap tomondan yangi reja qo‘shing!</div>`;
+                return;
+            }
+            container.innerHTML = `<div class="goals-grid">${filtered.map(createGoalCardHTML).join('')}</div>`;
+        } else {
+            const todo = filtered.filter(g => g.status === 'todo');
+            const doing = filtered.filter(g => g.status === 'doing');
+            const done = filtered.filter(g => g.status === 'done');
+
+            container.innerHTML = `
+                <div class="kanban-board">
+                    <div class="kanban-col">
+                        <h3>📌 Rejalashtirilgan (${todo.length})</h3>
+                        <div style="display:flex; flex-direction:column; gap:12px;">${todo.map(createGoalCardHTML).join('')}</div>
+                    </div>
+                    <div class="kanban-col">
+                        <h3>⏳ Jarayonda (${doing.length})</h3>
+                        <div style="display:flex; flex-direction:column; gap:12px;">${doing.map(createGoalCardHTML).join('')}</div>
+                    </div>
+                    <div class="kanban-col">
+                        <h3>✅ Bajarildi (${done.length})</h3>
+                        <div style="display:flex; flex-direction:column; gap:12px;">${done.map(createGoalCardHTML).join('')}</div>
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    function updateStats() {
+        const total = goals.length;
+        const done = goals.filter(g => g.status === 'done').length;
+        const doing = goals.filter(g => g.status === 'doing').length;
+        const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+
+        document.getElementById("stat-total").innerText = total;
+        document.getElementById("stat-progress").innerText = doing;
+        document.getElementById("stat-done").innerText = done;
+        document.getElementById("stat-percent").innerText = percent + "%";
+        document.getElementById("stat-bar").style.width = percent + "%";
+    }
+
+    function exportJSON() {
+        const blob = new Blob([JSON.stringify(goals, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "2027-vision-plan.json";
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function importJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const parsed = JSON.parse(e.target.result);
+                if (Array.isArray(parsed)) {
+                    goals = parsed;
+                    saveGoals();
+                    renderGoals();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    function openShareModal() {
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(goals))));
+        const link = `${window.location.origin}${window.location.pathname}#plan=${encoded}`;
+        document.getElementById("shareLinkInput").value = link;
+        document.getElementById("shareModal").style.display = "flex";
+    }
+
+    function closeShareModal() {
+        document.getElementById("shareModal").style.display = "none";
+    }
+
+    function copyShareLink() {
+        const input = document.getElementById("shareLinkInput");
+        input.select();
+        navigator.clipboard?.writeText(input.value);
+    }
+
+    const savedTheme = localStorage.getItem("vision_2027_theme") || "dark";
+    document.getElementById("themeSelect").value = savedTheme;
+    changeTheme(savedTheme);
+    initData();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    renderGoals();
+    updateStats();
+</script>
+</body>
+</html>
